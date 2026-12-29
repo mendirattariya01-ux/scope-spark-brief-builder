@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## ScopeCraft architecture
+- All AI calls go through the `ScopeAnalysisProvider` interface in `src/lib/analysis-provider.server.ts`; swap or add a model there (e.g. Gemini with the user's own key), never in pages. Why: the user wants to change AI provider later without touching the UI.
+- Demo content lives only in `src/lib/sample-data.ts` and is always shown with `source: "demo"`; never fall back to it silently when AI fails. Why: demo and AI output must stay clearly separated.
+- The current analysis lives in `src/lib/scope-store.tsx` (React context + sessionStorage); there is no database or sign-in.
